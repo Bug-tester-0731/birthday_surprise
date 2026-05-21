@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love 💕</title>
+    <script src="https://cdn.jsdelivr.net/npm/@hiseb/confetti@2.1.0/dist/confetti.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe8f0 0%, #fff0f5 50%, #ffe4e8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #8B3A62;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Floating Hearts Background */
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            opacity: 0.6;
+            animation: float-up 8s ease-in infinite;
+            z-index: 1;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* STAGE 1: GIFT BOX */
+        .stage {
+            display: none;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .stage.active {
+            display: block;
+        }
+
+        #box-stage {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+            border-radius: 8px;
+            margin: 0 auto 30px;
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: bounce 2s infinite;
+        }
+
+        .gift-box-inner {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #FF69B4 0%, #FFB6D9 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .gift-emoji {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .gift-text {
+            font-size: 12px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #FF1493 0%, #DC143C 100%);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+            transition: transform 0.3s ease;
+            margin-top: 30px;
+            font-size: 18px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* STAGE 2: LOVE MESSAGE */
+        #message-stage {
+            max-width: 90%;
+            padding: 40px 20px;
+        }
+
+        .message-title {
+            font-size: 32px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FF1493, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .message-box {
+            font-size: 18px;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.2);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 2px solid #FFB6D9;
+            font-style: italic;
+            flex-wrap: wrap;
+        }
+
+        .cursor {
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+
+        /* STAGE 3: SLIDESHOW */
+        #slideshow-stage {
+            width: 100%;
+        }
+
+        .slideshow-title {
+            font-size: 28px;
+            background: linear-gradient(135deg, #FF1493, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .slideshow-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.3);
+        }
+
+        .slides-wrapper {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            aspect-ratio: 3/4;
+            background-size: cover;
+            background-position: center;
+            background-color: #FFC0CB;
+        }
+
+        .dots {
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #FFB6D9;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #FF1493;
+            transform: scale(1.3);
+        }
+
+        .final-message {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 16px;
+            color: #8B3A62;
+            font-weight: bold;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        /* ANIMATIONS */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .heartbeat {
+            animation: heartbeat 1s infinite;
+        }
+
+        @media (max-width: 600px) {
+            .message-title {
+                font-size: 28px;
+            }
+            
+            .message-box {
+                font-size: 16px;
+                padding: 20px;
+            }
+
+            .slideshow-title {
+                font-size: 22px;
+            }
+
+            .heart {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <audio id="bgMusic" style="display: none;" preload="auto"></audio>
+
+        <!-- STAGE 1: GIFT BOX -->
+        <div id="box-stage" class="stage active">
+            <div class="gift-box">
+                <div class="gift-box-inner">
+                    <div class="gift-emoji">🎁</div>
+                    <div class="gift-text">Open<br/>Your<br/>Gift</div>
+                </div>
+            </div>
+            <button class="btn" id="openBtn" onclick="openGift()">Click to Surprise Me! 💖</button>
+        </div>
+
+        <!-- STAGE 2: LOVE MESSAGE -->
+        <div id="message-stage" class="stage">
+            <h1 class="message-title">🎉 Happy Birthday! 🎉</h1>
+            <div class="message-box">
+                <span id="message-text"></span>
+                <span class="cursor">|</span>
+            </div>
+        </div>
+
+        <!-- STAGE 3: SLIDESHOW -->
+        <div id="slideshow-stage" class="stage">
+            <h2 class="slideshow-title">Our Beautiful Moments Together 💑</h2>
+            <div class="slideshow-container">
+                <div class="slides-wrapper" id="slidesWrapper" style="transform: translateX(0%);">
+                    <!-- Slides will be inserted here by JavaScript -->
+                </div>
+            </div>
+            <div class="dots" id="dotsContainer">
+                <!-- Dots will be inserted here by JavaScript -->
+            </div>
+            <p class="final-message">Forever grateful for every moment with you, my love. 💕</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== GITHUB PAGES CONFIGURATION =====
+        // For GitHub Pages, use raw.githubusercontent.com URLs
+        // Replace GITHUB_USERNAME and REPO_NAME with your values
+
+        const GITHUB_USERNAME = 'Bug-tester-0731';
+        const REPO_NAME = 'birthday_surprise';
+        const BRANCH = 'main';
+
+        // Build GitHub raw URLs
+        const baseUrl = `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPO_NAME}/${BRANCH}/`;
+
+        // MUSIC FILE
+        const musicUrl = baseUrl + 'perfect.mp3';
+
+        // IMAGES (in sequence: one, two, three, four, five, six)
+        const images = [
+            baseUrl + 'one.jpg',
+            baseUrl + 'two.jpg',
+            baseUrl + 'three.jpg',
+            baseUrl + 'four.jpg',
+            baseUrl + 'five.jpg',
+            baseUrl + 'six.jpg'
+        ];
+
+        // ===== LOVE MESSAGES =====
+        const messages = [
+            "Happy Birthday to my beautiful Chiku! 💕",
+            "My sweet Pinku, you brighten my world every single day.",
+            "Oh my kallo Belu, thank you for being my greatest blessing.",
+            "From our first meeting to now, loving you has been my greatest joy.",
+            "Thank you for all the laughter, all the hugs, and all the love we share.",
+            "I fall in love with you more and more with each passing day.",
+            "You are my greatest adventure and my safest home.",
+            "I am wiling to spend whole life with you my love. 🎂💕"
+        ];
+
+        // ===== END OF CONFIGURATION =====
+
+        let currentMessageIndex = 0;
+        let currentSlide = 0;
+        let isTyping = false;
+        let audioInitialized = false;
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                heart.style.opacity = Math.random() * 0.5 + 0.3;
+                document.body.appendChild(heart);
+
+                // Remove heart after animation
+                setTimeout(() => heart.remove(), 9000);
+            }, 600);
+        }
+
+        // Start floating hearts on page load
+        window.addEventListener('load', () => {
+            createFloatingHearts();
+        });
+
+        // Create confetti burst
+        function createConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 180,
+                origin: { y: 0.6 },
+                colors: ['#FF1493', '#FF69B4', '#FFB6C1', '#DC143C', '#FF6347', '#FF8C94']
+            });
+        }
+
+        // Smart autoplay with fallback
+        function playAudio() {
+            const audio = document.getElementById('bgMusic');
+            audio.src = musicUrl;
+            audio.volume = 0.6;
+            
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise
+                    .then(() => {
+                        console.log('✓ Music playing');
+                        audioInitialized = true;
+                    })
+                    .catch(error => {
+                        console.log('Audio autoplay blocked (expected on some browsers):', error.message);
+                        // This is normal - will play on first user interaction
+                    });
+            }
+        }
+
+        // Initialize audio on first user interaction (handles browser autoplay policy)
+        document.addEventListener('click', function initializeAudio() {
+            if (!audioInitialized) {
+                playAudio();
+                document.removeEventListener('click', initializeAudio);
+            }
+        }, { once: true });
+
+        // Open gift and start celebration
+        function openGift() {
+            const btn = document.getElementById('openBtn');
+            btn.disabled = true;
+            btn.textContent = 'Opening...';
+
+            // Create massive confetti burst
+            createConfetti();
+            setTimeout(() => createConfetti(), 200);
+            setTimeout(() => createConfetti(), 400);
+
+            // Play music (will work due to click event)
+            const audio = document.getElementById('bgMusic');
+            audio.src = musicUrl;
+            audio.volume = 0.6;
+            
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log('Music play error:', error.message);
+                });
+            }
+
+            setTimeout(() => {
+                switchStage('message-stage');
+                showNextMessage();
+            }, 800);
+        }
+
+        // Switch between stages
+        function switchStage(stageName) {
+            document.querySelectorAll('.stage').forEach(stage => {
+                stage.classList.remove('active');
+            });
+            document.getElementById(stageName).classList.add('active');
+            
+            // Add heartbeat to title when switching
+            const titles = document.querySelectorAll('.message-title, .slideshow-title');
+            titles.forEach(title => {
+                if (title.offsetParent !== null) {
+                    title.classList.add('heartbeat');
+                    setTimeout(() => title.classList.remove('heartbeat'), 1000);
+                }
+            });
+        }
+
+        // Typing effect for messages
+        function typeMessage(text, callback) {
+            isTyping = true;
+            const messageElement = document.getElementById('message-text');
+            messageElement.textContent = '';
+            let index = 0;
+
+            function type() {
+                if (index < text.length) {
+                    messageElement.textContent += text[index];
+                    index++;
+                    setTimeout(type, 50);
+                } else {
+                    isTyping = false;
+                    setTimeout(callback, 2000);
+                }
+            }
+
+            type();
+        }
+
+        // Show next message
+        function showNextMessage() {
+            if (currentMessageIndex < messages.length) {
+                typeMessage(messages[currentMessageIndex], () => {
+                    currentMessageIndex++;
+                    if (currentMessageIndex < messages.length) {
+                        showNextMessage();
+                    } else {
+                        setTimeout(() => {
+                            initializeSlideshow();
+                            switchStage('slideshow-stage');
+                        }, 1000);
+                    }
+                });
+            }
+        }
+
+        // Initialize slideshow
+        function initializeSlideshow() {
+            const slidesWrapper = document.getElementById('slidesWrapper');
+            const dotsContainer = document.getElementById('dotsContainer');
+
+            // Create slides
+            slidesWrapper.innerHTML = '';
+            images.forEach((img, idx) => {
+                const slide = document.createElement('div');
+                slide.className = 'slide';
+                slide.style.backgroundImage = `url('${img}')`;
+                slidesWrapper.appendChild(slide);
+            });
+
+            // Create dots
+            dotsContainer.innerHTML = '';
+            images.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (idx === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide(idx);
+                dotsContainer.appendChild(dot);
+            });
+
+            // Auto-advance slideshow every 4 seconds
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % images.length;
+                updateSlideshow();
+            }, 4000);
+        }
+
+        // Update slideshow position
+        function updateSlideshow() {
+            const slidesWrapper = document.getElementById('slidesWrapper');
+            slidesWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // Update active dot
+            document.querySelectorAll('.dot').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentSlide);
+            });
+        }
+
+        // Go to specific slide
+        function goToSlide(idx) {
+            currentSlide = idx;
+            updateSlideshow();
+        }
+    </script>
+</body>
+</html>
